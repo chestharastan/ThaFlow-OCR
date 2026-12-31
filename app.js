@@ -8,71 +8,71 @@ const fmtSize = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? (b / 1
 const when = t => { const d = new Date(t), now = new Date(); const hm = d.toTimeString().slice(0, 5);
   if (d.toDateString() === now.toDateString()) return "Today, " + hm; const y = new Date(now - 864e5); if (d.toDateString() === y.toDateString()) return "Yesterday, " + hm;
   return d.toLocaleDateString(undefined, {month: "short", day: "numeric"}) + ", " + hm; };
+/* icons: Phosphor, regular weight (MIT, @phosphor-icons/core 2.1.1); 256 viewBox, filled */
 const ICONS = {
-  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h8M7 16h6"/>',
-  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
-  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
-  help: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
-  upload: '<path d="M4 16.5A4.5 4.5 0 0 1 6.5 8a6 6 0 0 1 11.6 1.5A4 4 0 0 1 18 17.5"/><path d="M12 12v9M8.5 15.5 12 12l3.5 3.5"/>',
-  camera: '<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-  refresh: '<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>',
-  download: '<path d="M21 15v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-3M7 10l5 5 5-5M12 15V3"/>',
-  check: '<path d="m5 12 5 5L20 7"/>',
-  "check-circle": '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 5-5"/>',
-  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
-  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
-  more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
-  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-  smartphone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
-  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
-  "chevron-left": '<path d="m15 6-6 6 6 6"/>',
-  "rotate-cw": '<rect x="4" y="9" width="11" height="11" rx="1.5"/><path d="M10 4h3a6 6 0 0 1 6 6v1"/><path d="m16 8 3 3 3-3"/>',
-  "rotate-ccw": '<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M14 4h-3a6 6 0 0 0-6 6v1"/><path d="m8 8-3 3-3-3"/>',
-  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.12 8.12 12 12M20 4 8.12 15.88M14.8 14.8 20 20"/>',
-  files: '<path d="M15 2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M4 7v12a3 3 0 0 0 3 3h8"/>',
-  minus: '<path d="M5 12h14"/>',
-  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
-  "chevron-right": '<path d="m9 6 6 6-6 6"/>',
-  "arrow-right": '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  x: '<path d="M18 6 6 18M6 6l12 12"/>',
-  select: '<path d="M4 7V5a1 1 0 0 1 1-1h2M11 4h2M17 4h2a1 1 0 0 1 1 1v2M20 11v1M4 11v2M4 17v2a1 1 0 0 0 1 1h2M11 20h1"/><path d="m14 13 7 2.6-3.1 1.3-1.3 3.1z"/>',
-  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
-  panel: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
-  'panel-right': '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/>',
-  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
-  type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
-  bold: '<path d="M7 4h7a4 4 0 0 1 0 8H7zM7 12h8a4 4 0 0 1 0 8H7z"/>',
-  italic: '<path d="M19 4h-9M14 20H5M15 4 9 20"/>',
-  "zoom-in": '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>',
-  "zoom-out": '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/>',
-  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
-  fit: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8v6H8z"/>',
-  sparkles: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM5 19l.7 1.8L7.5 21.5l-1.8.7L5 24l-.7-1.8-1.8-.7 1.8-.7z"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/>',
-  external: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>',
-  play: '<path d="m7 4 13 8-13 8z"/>',
-  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
-  braces: '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/>',
-  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
-  percent: '<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>',
-  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-  pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
-  "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
-  split: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>',
+  'grid': '<path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/>',
+  'scan': '<path d="M224,40V80a8,8,0,0,1-16,0V48H176a8,8,0,0,1,0-16h40A8,8,0,0,1,224,40ZM80,208H48V176a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H80a8,8,0,0,0,0-16Zm136-40a8,8,0,0,0-8,8v32H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V176A8,8,0,0,0,216,168ZM40,88a8,8,0,0,0,8-8V48H80a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V80A8,8,0,0,0,40,88ZM80,72h96a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V80A8,8,0,0,1,80,72Zm8,96h80V88H88Z"/>',
+  'folder': '<path d="M216,72H130.67L102.93,51.2a16.12,16.12,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V200a16,16,0,0,0,16,16H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Zm0,128H40V64H93.33L123.2,86.4A8,8,0,0,0,128,88h88Z"/>',
+  'layers': '<path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/>',
+  'sliders': '<path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/>',
+  'help': '<path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/>',
+  'upload': '<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/>',
+  'camera': '<path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/>',
+  'search': '<path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>',
+  'copy': '<path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/>',
+  'refresh': '<path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/>',
+  'download': '<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/>',
+  'check': '<path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>',
+  'check-circle': '<path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/>',
+  'alert': '<path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/>',
+  'info': '<path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/>',
+  'file': '<path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/>',
+  'image': '<path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/>',
+  'more': '<path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/>',
+  'zap': '<path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/>',
+  'smartphone': '<path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/>',
+  'chevron-down': '<path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>',
+  'chevron-left': '<path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/>',
+  'rotate-cw': '<path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/>',
+  'rotate-ccw': '<path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/>',
+  'scissors': '<path d="M157.73,113.13A8,8,0,0,1,159.82,102L227.48,55.7a8,8,0,0,1,9,13.21l-67.67,46.3a7.92,7.92,0,0,1-4.51,1.4A8,8,0,0,1,157.73,113.13Zm80.87,85.09a8,8,0,0,1-11.12,2.08L136,137.7,93.49,166.78a36,36,0,1,1-9-13.19L121.83,128,84.44,102.41a35.86,35.86,0,1,1,9-13.19l143,97.87A8,8,0,0,1,238.6,198.22ZM80,180a20,20,0,1,0-5.86,14.14A19.85,19.85,0,0,0,80,180ZM74.14,90.13a20,20,0,1,0-28.28,0A19.85,19.85,0,0,0,74.14,90.13Z"/>',
+  'files': '<path d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"/>',
+  'minus': '<path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/>',
+  'redo': '<path d="M170.34,130.34,204.69,96H88a48,48,0,0,0,0,96h88a8,8,0,0,1,0,16H88A64,64,0,0,1,88,80H204.69L170.34,45.66a8,8,0,0,1,11.32-11.32l48,48a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32-11.32Z"/>',
+  'chevron-right': '<path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>',
+  'arrow-right': '<path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>',
+  'x': '<path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>',
+  'select': '<path d="M152,40a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,40Zm-8,168H112a8,8,0,0,0,0,16h32a8,8,0,0,0,0-16ZM208,32H184a8,8,0,0,0,0,16h24V72a8,8,0,0,0,16,0V48A16,16,0,0,0,208,32Zm8,72a8,8,0,0,0-8,8v32a8,8,0,0,0,16,0V112A8,8,0,0,0,216,104Zm0,72a8,8,0,0,0-8,8v24H184a8,8,0,0,0,0,16h24a16,16,0,0,0,16-16V184A8,8,0,0,0,216,176ZM40,152a8,8,0,0,0,8-8V112a8,8,0,0,0-16,0v32A8,8,0,0,0,40,152Zm32,56H48V184a8,8,0,0,0-16,0v24a16,16,0,0,0,16,16H72a8,8,0,0,0,0-16ZM72,32H48A16,16,0,0,0,32,48V72a8,8,0,0,0,16,0V48H72a8,8,0,0,0,0-16Z"/>',
+  'trash': '<path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/>',
+  'panel': '<path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/>',
+  'panel-right': '<g transform="translate(256 0) scale(-1 1)"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></g>',
+  'undo': '<path d="M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z"/>',
+  'type': '<path d="M208,56V88a8,8,0,0,1-16,0V64H136V192h24a8,8,0,0,1,0,16H96a8,8,0,0,1,0-16h24V64H64V88a8,8,0,0,1-16,0V56a8,8,0,0,1,8-8H200A8,8,0,0,1,208,56Z"/>',
+  'bold': '<path d="M178.48,115.7A44,44,0,0,0,148,40H80a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8h80a48,48,0,0,0,18.48-92.3ZM88,56h60a28,28,0,0,1,0,56H88Zm72,136H88V128h72a32,32,0,0,1,0,64Z"/>',
+  'italic': '<path d="M200,56a8,8,0,0,1-8,8H157.77L115.1,192H144a8,8,0,0,1,0,16H64a8,8,0,0,1,0-16H98.23L140.9,64H112a8,8,0,0,1,0-16h80A8,8,0,0,1,200,56Z"/>',
+  'zoom-in': '<path d="M152,112a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/>',
+  'zoom-out': '<path d="M152,112a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h64A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/>',
+  'expand': '<path d="M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z"/>',
+  'fit': '<path d="M200,80v32a8,8,0,0,1-16,0V88H160a8,8,0,0,1,0-16h32A8,8,0,0,1,200,80ZM96,168H72V144a8,8,0,0,0-16,0v32a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16ZM232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/>',
+  'sparkles': '<path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/>',
+  'clock': '<path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/>',
+  'plus': '<path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/>',
+  'external': '<path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/>',
+  'play': '<path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/>',
+  'list': '<path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>',
+  'braces': '<path d="M43.18,128a29.78,29.78,0,0,1,8,10.26c4.8,9.9,4.8,22,4.8,33.74,0,24.31,1,36,24,36a8,8,0,0,1,0,16c-17.48,0-29.32-6.14-35.2-18.26-4.8-9.9-4.8-22-4.8-33.74,0-24.31-1-36-24-36a8,8,0,0,1,0-16c23,0,24-11.69,24-36,0-11.72,0-23.84,4.8-33.74C50.68,38.14,62.52,32,80,32a8,8,0,0,1,0,16C57,48,56,59.69,56,84c0,11.72,0,23.84-4.8,33.74A29.78,29.78,0,0,1,43.18,128ZM240,120c-23,0-24-11.69-24-36,0-11.72,0-23.84-4.8-33.74C205.32,38.14,193.48,32,176,32a8,8,0,0,0,0,16c23,0,24,11.69,24,36,0,11.72,0,23.84,4.8,33.74a29.78,29.78,0,0,0,8,10.26,29.78,29.78,0,0,0-8,10.26c-4.8,9.9-4.8,22-4.8,33.74,0,24.31-1,36-24,36a8,8,0,0,0,0,16c17.48,0,29.32-6.14,35.2-18.26,4.8-9.9,4.8-22,4.8-33.74,0-24.31,1-36,24-36a8,8,0,0,0,0-16Z"/>',
+  'pause': '<path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/>',
+  'percent': '<path d="M205.66,61.64l-144,144a8,8,0,0,1-11.32-11.32l144-144a8,8,0,0,1,11.32,11.31ZM50.54,101.44a36,36,0,0,1,50.92-50.91h0a36,36,0,0,1-50.92,50.91ZM56,76A20,20,0,1,0,90.14,61.84h0A20,20,0,0,0,56,76ZM216,180a36,36,0,1,1-10.54-25.46h0A35.76,35.76,0,0,1,216,180Zm-16,0a20,20,0,1,0-5.86,14.14A19.87,19.87,0,0,0,200,180Z"/>',
+  'sun': '<path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/>',
+  'moon': '<path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/>',
+  'monitor': '<path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/>',
+  'cpu': '<path d="M152,96H104a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V104A8,8,0,0,0,152,96Zm-8,48H112V112h32Zm88,0H216V112h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H160V24a8,8,0,0,0-16,0V40H112V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V96H24a8,8,0,0,0,0,16H40v32H24a8,8,0,0,0,0,16H40v40a16,16,0,0,0,16,16H96v16a8,8,0,0,0,16,0V216h32v16a8,8,0,0,0,16,0V216h40a16,16,0,0,0,16-16V160h16a8,8,0,0,0,0-16Zm-32,56H56V56H200v95.87s0,.09,0,.13,0,.09,0,.13V200Z"/>',
+  'shield': '<path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/>',
+  'pencil': '<path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/>',
+  'arrow-left': '<path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/>',
+  'split': '<path d="M104,32H64A16,16,0,0,0,48,48V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32Zm0,176H64V48h40ZM192,32H152a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,192,32Zm0,176H152V48h40Z"/>',
 };
-const icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+const icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 const LOW = 0.8;          // a line below this confidence needs review
 const KHMER = /[ក-៿]/;
 const CROP_CLASSES = new Set(["figure", "logo", "stamp", "photo", "qr_code", "barcode", "signature", "decoration", "checkbox", "formula"]);
@@ -116,7 +116,7 @@ function applyTheme(animate) {
   const pref = themePref(), dark = pref === "dark" || (pref === "system" && darkMq.matches), root = document.documentElement;
   if (animate && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { root.classList.add("theme-anim"); clearTimeout(applyTheme.t); applyTheme.t = setTimeout(() => root.classList.remove("theme-anim"), 320); }
   root.dataset.theme = dark ? "dark" : "light";
-  const meta = $('meta[name="theme-color"]'); if (meta) meta.content = dark ? "#0f0f10" : "#f7f7f5";
+  const meta = $('meta[name="theme-color"]'); if (meta) meta.content = dark ? "#131209" : "#fbfbfa";
   const to = dark ? "Light mode" : "Dark mode";  // top-right button (desktop) and top-bar button (phones)
   document.querySelectorAll(".themetog").forEach(b => { b.dataset.tip = to; b.setAttribute("aria-label", "Switch to " + to.toLowerCase()); if (!b.classList.contains("tip")) b.title = to; });
   document.querySelectorAll("#s_theme button").forEach(x => { const on = x.dataset.v === pref; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
@@ -318,13 +318,15 @@ const TIER_ICON = {high: "sparkles", mid: "zap", low: "smartphone"};
 const TIER_SUB = {high: "GPU or fast computer", mid: "Most computers", low: "Phones · smallest models"};
 const TIER_TECH = {high: "fp32 recogniser v2.4, detector at 2200 px", mid: "int8 recogniser, detector at 1800 px", low: "int8 recogniser and layout model, detector at 1300 px"};
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+/** loading placeholder: one bar per width, shaped like the content it stands in for */
+const skel = (widths, h = 16) => widths.map(w => `<i class="skel" style="width:${w};height:${h}px"></i>`).join("");
 
 /* ---------------------------------------------------------------- documents table (shared) */
 function docsTable(docs, searching) {
   const gs = groups(docs);
   if (!gs.length) return searching ? `<div class="empty"><div class="ico">${icon("search", "l")}</div><b>No matches</b><span>Try another word.</span></div>`
     : `<div class="empty"><div class="ico">${icon("folder", "l")}</div><b>No documents yet</b><span>Your scans will appear here.</span><a class="btn p" href="#/scan">${icon("scan")}Scan a page</a></div>`;
-  return `<table class="tbl"><thead><tr><th>Name</th><th>Status</th><th class="c-conf">Confidence</th><th class="c-date">Date</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
+  return `<table class="tbl"><thead><tr><th>Name</th><th>Status</th><th class="c-conf">Confidence</th><th class="c-date">Date added</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
   ${gs.map(g => { const d = g[0], [st, cls] = groupStatus(g), pc = Math.round(groupConf(g) * 1000) / 10, lines = g.reduce((a, x) => a + x.lines, 0), pdfText = g.filter(x => x.result && x.result.source === "pdf-text").length; return `<tr class="click" data-id="${d.page_id}" data-g="${esc(groupKey(d))}" tabindex="0">
    <td><div class="doc"><div class="ic"><img src="${d.image_url}" alt="" loading="lazy"></div><div class="grow"><b>${esc(groupName(d))}</b><span>${[g.length > 1 ? plural(g.length, "page") : "", plural(lines, "line"), pdfText ? "PDF text" : ""].filter(Boolean).join(" · ")}</span></div></div></td>
    <td><span class="badge ${cls}"><span class="dot"></span>${st}</span></td>
@@ -368,15 +370,13 @@ function setTier(t) { store.settings.tier = t === RECO.tier ? null : t; store.se
 /** the models and detector scale of a model set, whatever this device would be recommended */
 function tierModels(t) { const fake = T.recommend(Object.assign({}, DEVICE, {webgpu: t === "high", mobile: t === "low", threads: t === "high" ? 8 : t === "low" ? 4 : 6, memoryGB: t === "low" ? 4 : 8})); return {choice: fake.choice, scale: fake.scale}; }
 function devicePanel() {
-  if (!DEVICE || !RECO) return `<div class="chips"><span class="chip"><span class="spin"></span>Checking device…</span></div>`;
-  const b = T.benchmarkStored(), est = b ? T.estimate(b, 40) : null, tier = store.settings.tier || RECO.tier;
+  if (!DEVICE || !RECO) return `<div class="chips" aria-busy="true" aria-label="Checking this device">${skel(["128px", "160px"], 32)}</div>`;
+  const tier = store.settings.tier || RECO.tier;
   return `<div class="chips">
-    <span class="chip" title="${esc(RECO.reasons.join(" · "))}">${icon("cpu", "s")}${T.loaded() ? (T.backendUsed === "webgpu" ? "GPU" : "CPU") : computeName()} · ${DEVICE.threads} threads${DEVICE.memoryGB ? ` · ${DEVICE.memoryGB} GB` : ""}</span>
-    <span class="rel"><button type="button" class="chip" id="tier_chip" aria-haspopup="menu" title="Model set${tier === RECO.tier ? " (recommended)" : ""} · click to change">${icon("layers", "s")}${TIER_LABEL[tier]}${icon("chevron-down", "s")}</button></span>
-    ${est ? `<span class="chip" title="Typical 40-line page on this device">${icon("clock", "s")}~${est} s / page</span>` : ""}
-    <span class="chip ${T.loaded() ? "ok" : ""}">${icon(T.loaded() ? "check-circle" : "download", "s")}<span id="dl_line">${T.loaded() ? "Models ready" : "Models"}</span></span></div>`;
+    <span class="rel"><button type="button" class="chip" id="tier_chip" aria-haspopup="menu" title="${esc(RECO.reasons.join(" · "))} · click to change">${TIER_LABEL[tier]} model${icon("chevron-down", "s")}</button></span>
+    <span class="chip plain ${T.loaded() ? "ok" : ""}">${icon(T.loaded() ? "check-circle" : "download", "s")}<span id="dl_line">${T.loaded() ? "Models ready" : "Models"}</span></span></div>`;
 }
-async function fillDownloadLine() { const el = $("#dl_line"); if (!el || T.loaded()) return; try { const plan = await downloadPlanHere(), dl = plan.bytes; el.textContent = dl > 0 ? `${T.fmtBytes(dl)} one-time download` : "Models on device";
+async function fillDownloadLine() { const el = $("#dl_line"); if (!el || T.loaded()) return; try { const plan = await downloadPlanHere(), dl = plan.bytes; el.textContent = dl > 0 ? `${T.fmtBytes(dl)} download, once` : "Models on device";
     if (dl > 0 && DEVICE.downlinkMbps) el.parentElement.title = `About ${Math.max(1, Math.round(dl * 8 / (DEVICE.downlinkMbps * 1e6)))} s on your connection`; } catch { el.parentElement.remove(); } }
 /** a drop zone opens the file picker when clicked anywhere except its own buttons */
 const clickToBrowse = (zone, btn) => { if (zone && btn) zone.onclick = e => { if (!e.target.closest("button,a,input")) btn.click(); }; };
@@ -386,9 +386,9 @@ function renderScan() {
   const est = b ? Math.max(2, Math.round(nPages * T.estimate(b, 40))) : null;
   const meta = p => [p.pdf ? (p.pdf.pages ? `PDF · ${plural(p.pdf.pages, "page")}` : "PDF") : (p.w ? `${p.w} × ${p.h}` : ""), fmtSize(p.file.size)].filter(Boolean).join(" · ");
   view.innerHTML = `
-  <div class="head"><div class="grow"><h1>Scan</h1><p>Photo, scan or PDF → editable Khmer &amp; English text.</p></div></div>
+  <div class="head"><div class="grow"><h1>Scan</h1><p>Get editable Khmer and English text from a photo, scan or PDF.</p></div></div>
   ${devicePanel()}
-  <div class="drop ${n ? "compact" : ""}" id="drop"><div class="ico">${icon("upload", "l")}</div><div class="grow"><b>${n ? "Add more" : "Drop files here"}</b><div class="small">Images or PDF · or paste with Ctrl+V</div></div>
+  <div class="drop ${n ? "compact" : ""}" id="drop"><div class="ico">${icon("upload", "l")}</div><div class="grow"><b>${n ? "Add more" : "Drop files here"}</b><div class="small">Images or PDF · or paste with ${PT_KEY.v}</div></div>
     <div class="acts"><button class="btn ${n ? "" : "p"}" id="s_browse">${icon("folder")}Choose files</button><button class="btn" id="s_cam">${icon("camera")}Camera</button></div></div>
   ${n ? `<div class="card">
     <div class="rowhead"><h2>${plural(n, "file")}</h2><div class="grow"></div><button class="btn ghost sm" id="s_clear">Clear</button></div>
@@ -484,7 +484,7 @@ function renderProcess() {
     ${running ? `<a class="btn" href="#/scan" title="OCR keeps running while you browse">Run in background</a>` : `<a class="btn p lg" href="#/review/${esc((JOB.files.find(x => x.page_id) || {}).page_id || "")}">Review ${icon("arrow-right")}</a>`}`;
   const badgeCls = `badge ${running ? "ink" : "ok"}`, badgeTxt = JOB.load ? "Loading" : running ? "Working" : "Done";
   const dl = JOB.load && JOB.load.info, msg = dl ? dlSub(dl) : JOB.load ? JOB.load.msg : remaining;
-  const note = JOB.load ? (dl && dl.cached && dl.stage !== "runtime" ? "The models are already on this device." : `One-time download. Next scans start instantly.`) : "";
+  const note = JOB.load ? (dl && dl.cached && dl.stage !== "runtime" ? "The models are already on this device." : `Downloads once. Next scans start instantly.`) : "";
   const steps = stepsHtml.map(([tt, s, done, ms], i) => ({cls: `step ${done ? "done" : running && !JOB.load && i === Math.max(0, si) ? "run" : ""}`, done, tt, s, ms}));
   const stepHtml = (st, i) => `<div class="${st.cls}" data-i="${i}"><span class="n">${st.done ? icon("check", "s") : i + 1}</span><div class="grow"><b>${st.tt}</b><span class="sub">${esc(st.s || "")}</span></div><span class="ms mono">${st.ms != null ? fmtMs(st.ms) : ""}</span></div>`;
   const filesHtml = JOB.total > 1 ? `<div class="card pad">${JOB.files.map(f => `<div class="kv"><span style="color:var(--ink)">${esc(f.name)}</span><span class="badge ${f.status === "done" ? "ok" : f.status === "failed" ? "bad" : f.status === "running" ? "ink" : ""}">${f.status === "done" ? "Done" : f.status === "failed" ? "Failed" : f.status === "running" ? "Working" : "Waiting"}</span></div>`).join("")}</div>` : "";
@@ -507,7 +507,7 @@ function renderProcess() {
    <div class="card"><div class="panehead"><span class="ph-t" id="p_name">${esc(cur.name)}</span><div class="grow"></div>${zoomTools("p_zoom")}<span class="${badgeCls}" id="p_badge"><span class="dot"></span><span class="t">${badgeTxt}</span></span></div>
     <div class="stage zoomable" id="p_box"><div class="pageimg" id="p_stage"><img id="p_img" src="${esc(imgSrc)}" alt="" draggable="false"><canvas id="p_cv" class="hide"></canvas>${scan ? `<div class="${scan}"></div>` : ""}</div></div></div>
    <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="card pad">${DL_SCENE}<div style="display:flex;align-items:baseline;gap:14px"><div class="prog" id="p_pct">${pct}%</div><div class="mut small grow" style="text-align:right" id="p_msg">${esc(msg)}</div></div><div class="bar" style="height:8px;margin-top:12px"><i id="p_bar" class="fill"></i></div>
+    <div class="card pad">${DL_SCENE}<div style="display:flex;align-items:baseline;gap:14px"><div class="prog" id="p_pct">${pct}%</div><div class="mut small grow" style="text-align:right;text-wrap:balance" id="p_msg">${esc(msg)}</div></div><div class="bar" style="height:8px;margin-top:12px"><i id="p_bar" class="fill"></i></div>
       <div class="small mut" id="p_note" style="margin-top:10px${note ? "" : ";display:none"}">${note}</div></div>
     <div class="card pad"><div class="pipe" id="p_steps">${steps.map(stepHtml).join("")}</div></div>
     <div id="p_files">${filesHtml}</div><div id="p_failed">${failedHtml}</div></div></div>`;
@@ -539,23 +539,15 @@ function renderProcess() {
   PVIEW.target = pct; PVIEW.running = running; PVIEW.ahead = pace.ahead; PVIEW.tau = pace.tau; progressLoop();
 }
 /* ---------------------------------------------------------------- the model download card (first scan) */
-// Khmer and Latin letters fly from the cloud into the device, which fills as the bytes arrive; a line that follows the
-// progress, the bytes / speed / time left, and one chip per model that ticks off when it is in
-const DL_SCENE = `<div class="dl" id="p_dl" aria-live="polite"><div class="dl-scene" aria-hidden="true">
-  <svg class="dl-cloud" viewBox="0 0 64 42"><path d="M17 36h31a10 10 0 0 0 1-20 15 15 0 0 0-28-4A12 12 0 0 0 17 36z"/></svg>
-  <div class="dl-fly">${["ក", "ខ", "A", "គ", "ង", "B", "ច", "ញ", "C", "ដ"].map((c, i) => `<span style="--d:${(i * 0.3).toFixed(1)}s"><i>${c}</i></span>`).join("")}</div>
-  <div class="dl-dev"><div class="dl-fill"></div><svg class="dl-ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></div></div>
-  <div class="dl-fun" id="p_fun"></div><div class="dl-chips" id="p_chips"></div></div>`;
+// a line that says what is happening, and one chip per model that ticks off when it is in (the bar and bytes are above)
+const DL_SCENE = `<div class="dl" id="p_dl" aria-live="polite"><div class="dl-status" id="p_fun"></div><div class="dl-chips" id="p_chips"></div></div>`;
 const DL_NAMES = {runtime: "Engine", layout: "Layout", textdet: "Lines", rec: "Khmer reader", font: "Fonts", structure: "Order"};
-function dlFun(i, frac) {
+function dlFun(i) {
   if (!i) return "";
-  if (i.stage === "ready") return "Ready! Reading your page now ✨";
+  if (i.stage === "ready") return "Ready. Reading your page now";
   if (i.stage === "bench") return "Timing how fast this device reads…";
   if (i.cached && i.stage !== "runtime") return "Unpacking the models saved on this device…";
-  if (frac >= 0.93) return "Just a few more bytes…";
-  if (frac >= 0.8) return "Almost done…";
-  const st = {runtime: "Waking up the reading engine…", layout: "Downloading the page-layout brain…", textdet: "Grabbing the line finder…", rec: "Teaching it to read Khmer… ក ខ គ", font: "Packing the font detective…", structure: "Adding the paragraph organiser…"}[i.stage] || "Downloading the models…";
-  return frac >= 0.5 ? "Halfway there! " + st : st;
+  return {runtime: "Downloading the reading engine…", layout: "Downloading the page layout model…", textdet: "Downloading the line finder…", rec: "Downloading the Khmer reader…", font: "Downloading the font matcher…", structure: "Downloading the paragraph organiser…"}[i.stage] || "Downloading the models…";
 }
 function dlSub(i) {
   if (i.stage === "ready" || i.stage === "bench") return "";
@@ -566,8 +558,7 @@ function dlSub(i) {
 function paintDownload(i, loading, frac) {
   const box = $("#p_dl"), grid = $("#p_grid"); if (!box) return;
   box.classList.toggle("on", !!(loading && i)); if (grid) grid.classList.toggle("loading", !!(loading && i)); if (!loading || !i) return;
-  box.classList.toggle("ready", i.stage === "ready"); box.classList.toggle("fast", !!i.cached);
-  const fun = dlFun(i, Math.max(frac || 0, (PVIEW ? PVIEW.disp : 0) / 100)), fe = $("#p_fun"); if (fe.textContent !== fun) { fe.textContent = fun; fe.classList.remove("pop"); void fe.offsetWidth; fe.classList.add("pop"); }
+  const fun = dlFun(i), fe = $("#p_fun"); if (fe.textContent !== fun) fe.textContent = fun;
   const chips = i.files.filter(f => f.size > 0).map(f => `<span class="dl-chip ${f.done ? "done" : f.stage === i.stage ? "run" : ""}">${f.done ? icon("check", "s") : ""}${esc(DL_NAMES[f.stage] || f.stage)}</span>`).join("");
   const ce = $("#p_chips"); if (ce.dataset.h !== chips) { ce.dataset.h = chips; ce.innerHTML = chips; }
 }
@@ -589,7 +580,6 @@ function progressLoop() {
     const shown = Math.floor(v.disp);
     if (pe.textContent !== shown + "%") pe.textContent = shown + "%";
     be.style.transform = `scaleX(${(v.disp / 100).toFixed(4)})`;   // transform, not width: no layout per frame
-    const dle = document.getElementById("p_dl"); if (dle && dle.classList.contains("on")) dle.style.setProperty("--p", (v.disp / 100).toFixed(3));  // the device fills
     if (!v.running && Math.abs(v.disp - v.target) < 0.01) { v.raf = 0; return; }
     v.raf = requestAnimationFrame(tick);
   };
@@ -597,7 +587,7 @@ function progressLoop() {
 }
 
 /* ---------------------------------------------------------------- review & export */
-let REVIEW = {mode: "side", zoom: 1, boxes: true, labels: false, cur: null, pane: "document", side: localStorage.getItem("thaocr.reviewSide") !== "0"};
+let REVIEW = {mode: "side", zoom: 1, boxes: true, labels: false, cur: null, pane: "overlay", side: localStorage.getItem("thaocr.reviewSide") !== "0"};
 /* Re-reading stored pages: one OCR at a time (a scan or a re-run), with progress in the sidebar pill. */
 let RERUN = null;  // {key, pid, n, i, frac} while pages are read again
 const ocrBusy = () => (JOB && JOB.status === "running") || !!RERUN;
@@ -762,21 +752,21 @@ function renderReview(id) {
   <div class="card review ${REVIEW.mode === "side" ? "" : REVIEW.mode} ${multi ? "" : "one"} ${REVIEW.side ? "" : "noside"}">
    ${multi ? `<div class="thumbs">${pages.map((s, i) => `<div class="th ${s.page_id === id ? "cur" : ""}" data-id="${s.page_id}" title="Page ${i + 1}" role="button" tabindex="0"><img src="${s.image_url}" alt="">${i + 1}</div>`).join("")}</div>` : ""}
    ${REVIEW.mode !== "text" ? `<div><div class="panehead"><span class="ph-t">${icon("image", "s")}Original</span><div class="grow"></div><button class="tool" id="r_zoomout" title="Zoom out" aria-label="Zoom out">${icon("zoom-out", "s")}</button><span class="num small">${Math.round(REVIEW.zoom * 100)}%</span><button class="tool" id="r_zoomin" title="Zoom in" aria-label="Zoom in">${icon("zoom-in", "s")}</button><button class="tool" id="r_full" title="Full size (F)" aria-label="Full size">${icon("expand", "s")}</button><span class="opts"><label class="tg"><input type="checkbox" id="r_boxes" ${REVIEW.boxes ? "checked" : ""}>Boxes</label><label class="tg"><input type="checkbox" id="r_labels" ${REVIEW.labels ? "checked" : ""}>Labels</label></span></div>
-     <div class="panebody" id="r_orig">${pages.map((s, i) => `<div class="pagewrap" data-pid="${s.page_id}">${pageLabel(s, i, true)}<div class="view" data-pid="${s.page_id}" title="Open full size"><canvas data-pid="${s.page_id}"></canvas></div></div>`).join("")}</div></div>` : ""}
+     <div class="panebody" id="r_orig">${pages.map((s, i) => `<div class="pagewrap" data-pid="${s.page_id}">${pageLabel(s, i, true)}<div class="view loading" data-pid="${s.page_id}" title="Open full size"><canvas data-pid="${s.page_id}"></canvas></div></div>`).join("")}</div></div>` : ""}
    ${REVIEW.mode === "side" ? `<div><div class="panehead"><div class="seg" id="r_pane" role="group" aria-label="Result view">${hasDoc ? `<button class="${REVIEW.pane === "document" ? "on" : ""}" data-p="document">Document</button>` : ""}<button class="${REVIEW.pane === "overlay" || !hasDoc ? "on" : ""}" data-p="overlay">Overlay</button></div><div class="grow"></div><span class="mut small">${icon("pencil", "s")} Click to edit · <span id="r_saved">Saved</span></span></div><div class="panebody" id="r_docwrap">${pages.map((s, i) => `<div class="pagewrap" data-pid="${s.page_id}">${pageLabel(s, i)}<div class="pgbody" data-pid="${s.page_id}"></div></div>`).join("")}</div></div>` : ""}
    ${REVIEW.mode === "text" ? `<div><div class="panehead"><span class="ph-t">${icon("type", "s")}Text</span><div class="grow"></div><span class="mut small">Reading order</span></div><div class="panebody white"><div class="textout" id="r_text">${pages.map((s, i) => (multi ? `<div class="lbl" style="margin:${i ? 28 : 0}px 0 10px">Page ${i + 1}</div>` : "") + textOut(s)).join("")}</div></div></div>` : ""}
    ${REVIEW.side ? `<div><div class="panehead"><span class="ph-t">To check</span><span class="badge ${lows.length ? "warn" : "ok"}">${lows.length}</span><div class="grow"></div><button class="tool" id="r_side_close" title="Close panel" aria-label="Close panel">${icon("x", "s")}</button></div>
     <div class="panebody white" style="max-height:none">
      <div id="r_lows">${lows.length ? lows.slice(0, 12).map((x, i) => `<div class="rev ${i === 0 ? "cur" : ""}" data-key="${lineKey(x.b, x.l)}" data-pid="${x.d.page_id}"><div class="rev-h"><span class="badge warn">${Math.round(x.l.confidence * 100)}%</span>${multi ? `<span>Page ${pageNo(x.d)}</span>` : ""}</div><div class="snip"><canvas data-key="${lineKey(x.b, x.l)}" data-pid="${x.d.page_id}"></canvas></div><input value="${esc(x.l.text)}" aria-label="Text of this line"><div class="acts"><button class="btn p sm" data-a="accept">${icon("check", "s")}Accept</button><button class="btn sm ghost" data-a="ignore">Ignore</button></div></div>`).join("") : `<div class="allgood">${icon("check-circle")}All lines look good</div>`}</div>
      ${lows.length ? `<button class="btn block" id="r_acceptall">${icon("check-circle")}Accept all</button>` : ""}
-     <h3 class="sub-h">Details</h3>
+     <details class="facts"><summary>${icon("chevron-down", "s")}Details</summary>
      ${multi ? `<div class="kv"><span>Pages</span><b>${pages.length}</b></div>` : ""}
      <div class="kv"><span>Regions</span><b>${regions}${extras ? " · " + extras : ""}</b></div>
      <div class="kv"><span>Text</span><b>${plural(nLines, "line")} · ${nChars} chars</b></div>
      <div class="kv"><span>Fonts</span><b>${esc(fonts.join(", ") || "–")}</b></div>
      ${source ? `<div class="kv"><span>Source</span><b>${source}</b></div>` : ""}
      ${doubtful.length ? `<div class="note" style="margin:8px 0">${icon("alert")}<div>PDF text may be damaged${multi ? ` on page${doubtful.length > 1 ? "s" : ""} ${doubtful.map(s => pageNo(s)).join(", ")}` : ""}. Try <b>Run OCR instead</b>.</div></div>` : ""}
-     <div class="kv"><span>Time</span><b>${fmtMs(totalMs)}</b></div>
+     <div class="kv"><span>Time</span><b>${fmtMs(totalMs)}</b></div></details>
      <div class="btnrow"><button class="btn sm" id="r_rerun" title="${ocrTip}">${icon("refresh", "s")}${ocrLabel}</button><button class="btn sm danger" id="r_del">${icon("trash", "s")}Delete</button></div></div></div>` : ""}</div>`;
   view.querySelectorAll("#r_mode button").forEach(b => b.onclick = () => { REVIEW.mode = b.dataset.m; renderReview(id); });
   for (const [sel, on] of [["#r_side_close", false], ["#r_side_open", true]]) { const b = view.querySelector(sel); if (b) b.onclick = () => { REVIEW.side = on; localStorage.setItem("thaocr.reviewSide", on ? "1" : "0"); renderReview(id); }; }
@@ -804,7 +794,7 @@ function renderReview(id) {
   const sizeView = s => { const v = view.querySelector(`.view[data-pid="${s.page_id}"]`); if (!v) return 0; const page = s.result, w = Math.min(page.width, (v.parentElement.parentElement.clientWidth - 32)) * REVIEW.zoom; v.style.width = w + "px"; v.style.height = (w * page.height / page.width) + "px"; return w; };
   const paintPage = s => { const im = imgs[s.page_id], cv = view.querySelector(`.view canvas[data-pid="${s.page_id}"]`); if (!cv || !im || !im.complete || !im.naturalWidth) return; const page = s.result, w = sizeView(s);
     if (multi && !near.has(s.page_id)) { if (cv.width > 1) { cv.width = 1; cv.height = 1; } return; }
-    const k = Math.min(1, (w * (window.devicePixelRatio || 1)) / page.width); drawOriginal(cv, im, page, {boxes: REVIEW.boxes, labels: REVIEW.labels, lines: REVIEW.boxes, scale: k}); cv.style.width = "100%"; cv.style.height = "100%"; };
+    const k = Math.min(1, (w * (window.devicePixelRatio || 1)) / page.width); drawOriginal(cv, im, page, {boxes: REVIEW.boxes, labels: REVIEW.labels, lines: REVIEW.boxes, scale: k}); cv.style.width = "100%"; cv.style.height = "100%"; cv.parentElement.classList.remove("loading"); };
   pages.forEach(sizeView);
   if (orig && multi && window.IntersectionObserver) { io = new IntersectionObserver(es => { for (const e of es) { const pid = e.target.dataset.pid; if (e.isIntersecting) near.add(pid); else near.delete(pid); paintPage(byId[pid]); } }, {root: orig, rootMargin: "150% 0px"}); orig.querySelectorAll(".view[data-pid]").forEach(el => io.observe(el)); }
   else pages.forEach(s => near.add(s.page_id));
@@ -931,12 +921,12 @@ function renderDocuments() {
 /** the Hugging Face page of the model files (free to browse and download), from the configured download URL */
 const modelsPage = () => { const m = /^https:\/\/huggingface\.co\/([^/]+\/[^/]+)\//.exec(T.config.modelBase || ""); return "https://huggingface.co/" + (m ? m[1] : "Thareah/ThaOCR-models"); };
 async function renderSettings() {
-  view.innerHTML = `<div class="head"><div class="grow"><h1>Settings</h1></div></div><div class="chips"><span class="chip"><span class="spin"></span>Loading…</span></div>`;
+  view.innerHTML = `<div class="head"><div class="grow"><h1>Settings</h1></div></div><div class="sk-page" aria-busy="true" aria-label="Loading settings">${skel(["96px"], 24)}${skel(["100%", "100%", "64%"], 40)}${skel(["128px"], 24)}${skel(["100%", "80%"], 40)}</div>`;
   await T.loadManifestSafe(); if (!RECO) await deviceCheck();
   const choice = chosenModels(), b = T.benchmarkStored(), tier = store.settings.tier || RECO.tier, tp = themePref();
   const stage = (k, title, sub) => { const opts = T.modelsFor(k); return `<div class="field"><label for="m_${k}">${title}</label><div class="sel"><select id="m_${k}" data-stage="${k}">${opts.map(m => `<option value="${esc(m.id)}" ${m.id === choice[k] ? "selected" : ""}>${esc(m.label || m.id)}${T.manifest.sizes && T.manifest.sizes[m.file] ? " · " + T.fmtBytes(T.manifest.sizes[m.file]) : ""}</option>`).join("")}</select></div><div class="small mut">${sub}</div></div>`; };
   const sr = await storageReport(); const bytes = Math.max(0, sr.usage - sr.models);
-  const dev = [plural(DEVICE.threads, "thread"), DEVICE.memoryGB ? DEVICE.memoryGB + " GB" : "", DEVICE.webgpu ? "WebGPU" + (DEVICE.gpuName ? " (" + esc(DEVICE.gpuName) + ")" : "") : "no WebGPU", DEVICE.threadsOK ? "" : "single-thread", DEVICE.mobile ? "mobile" : ""].filter(Boolean).join(" · ");
+  const dev = [plural(DEVICE.threads, "thread"), DEVICE.memoryGB ? DEVICE.memoryGB + " GB" : "", DEVICE.webgpu ? "WebGPU" + (DEVICE.gpuName ? " (" + esc(DEVICE.gpuName) + ")" : "") : "no WebGPU", DEVICE.threadsOK ? "" : "one thread only", DEVICE.mobile ? "mobile" : ""].filter(Boolean).join(" · ");
   const opt = (v, cur, t) => `<option value="${v}" ${cur === v ? "selected" : ""}>${t}</option>`;
   // layout engines: layout models that give roles and reading order themselves (PP-DocLayout from PaddleOCR-VL)
   const sizeOf = m => (m && T.manifest.sizes && T.manifest.sizes[m.file]) || 0, engines = T.modelsFor("layout").filter(m => T.layoutGivesStructure(m.id)), engine = T.layoutGivesStructure(choice.layout) ? choice.layout : "";
@@ -1026,21 +1016,21 @@ async function resetEverything() {
 }
 function resetModels() { LOADING = null; LOAD_LAST = null; for (const k of Object.keys(T.sessions)) { try { T.sessions[k].sess.release && T.sessions[k].sess.release(); } catch {} delete T.sessions[k]; } T.active = {}; sidebar(); }
 function renderHelp() {
-  const tile = (ic, t, p) => `<div class="card tile"><div class="ti">${icon(ic)}</div><b>${t}</b><p>${p}</p></div>`;
-  const keys = [["<kbd>Ctrl</kbd> <kbd>V</kbd>", "Paste an image or PDF"], ["<kbd>F</kbd>", "Full-size page (review)"], ["<kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>", "Zoom in, out, reset (page views)"], ["<kbd>Ctrl</kbd> + scroll", "Zoom at the pointer (or pinch)"], ["<kbd>Space</kbd> + drag", "Move a zoomed page (Select)"], ["<kbd>Esc</kbd>", "Close full-size view or menu"], ["<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd>", "Show or hide the sidebar"], ["<kbd>R</kbd> <kbd>Del</kbd>", "Rotate or delete the selected pages (PDF)"], ["<kbd>Alt</kbd> + arrows", "Move the selected pages (PDF)"], ["<kbd>Ctrl</kbd> <kbd>Z</kbd>", "Undo (PDF)"]];
-  view.innerHTML = `<div class="head"><div class="grow"><h1>Help</h1><p>Quick tips for the best results.</p></div></div>
+  const tile = (ic, t, p) => `<div class="tile"><div class="ti">${icon(ic)}</div><b>${t}</b><p>${p}</p></div>`;
+  const keys = [["<kbd>Ctrl</kbd> <kbd>V</kbd>", "Paste an image or PDF"], ["<kbd>F</kbd>", "Full page view (review)"], ["<kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd>", "Zoom in, out, reset (page views)"], ["<kbd>Ctrl</kbd> + scroll", "Zoom at the pointer (or pinch)"], ["<kbd>Space</kbd> + drag", "Move a zoomed page (Select)"], ["<kbd>Esc</kbd>", "Close the full page view or menu"], ["<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd>", "Show or hide the sidebar"], ["<kbd>R</kbd> <kbd>Del</kbd>", "Rotate or delete the selected pages (PDF)"], ["<kbd>Alt</kbd> + arrows", "Move the selected pages (PDF)"], ["<kbd>Ctrl</kbd> <kbd>Z</kbd>", "Undo (PDF)"]];
+  view.innerHTML = `<div class="head"><div class="grow"><h1>Help</h1><p>How to get clean text out of a page.</p></div></div>
   <div class="tiles">
    ${tile("shield", "Private", "Runs in your browser. Files are never uploaded. No account, no server.")}
    ${tile("folder", "Saved on this device", "Kept in this browser only. Clearing site data deletes them, so export to keep.")}
    ${tile("camera", "Better photos", "Flat page, even light, at least 1500 px wide or a 300 DPI scan.")}
    ${tile("file", "PDF files", "Pages with text are read exactly, without OCR. Scans use OCR. Wrong text? Use <b>Run OCR instead</b>.")}
-   ${tile("pencil", "Check &amp; edit", `Lines under ${Math.round(LOW * 100)}% confidence are highlighted. Click any text to fix it.`)}
+   ${tile("pencil", "Check and edit", `Lines under ${Math.round(LOW * 100)}% confidence are highlighted. Click any text to fix it.`)}
    ${tile("download", "Export", "Word keeps headings, tables, fonts and images. Text and JSON too.")}
    ${tile("select", "Select", "Drag a box over part of a page to read and copy only that part. Zoom in for small text.")}
    ${tile("files", "PDF", "Merge PDFs, drag pages into order, rotate or delete them, split into parts or extract the pages you pick.")}
    ${tile("clock", "Speed", `<span id="help_dl" data-after=" Seconds per page on a laptop, longer on a phone.">The reading models download once, at the first scan. Seconds per page on a laptop, longer on a phone.</span>`)}
   </div>
-  <div class="card pad"><h2>Shortcuts</h2><div class="keys">${keys.map(([k, t]) => `<span>${k}</span><span>${t}</span>`).join("")}</div></div>`;
+  <div class="keys-sec"><h2>Keyboard shortcuts</h2><div class="keys">${keys.map(([k, t]) => `<span>${k}</span><span>${t}</span>`).join("")}</div></div>`;
   fillDownloadText();
 }
 
@@ -1103,14 +1093,14 @@ function renderSelect() {
   const f = SEL.files[SEL.cur];
   view.innerHTML = `
   <div class="head"><div class="grow"><h1>Select</h1><p>Drag a box over text to read and copy it. Nothing is saved.</p></div>
-    <div class="tools"><label class="tg" title="Copy each new result to the clipboard"><input type="checkbox" id="s_auto" ${SEL.autoCopy ? "checked" : ""}>Auto-copy</label>
+    <div class="tools"><label class="tg" title="Copy each new result to the clipboard"><input type="checkbox" id="s_auto" ${SEL.autoCopy ? "checked" : ""}>Copy automatically</label>
       ${SEL.files.length ? `<button class="btn" id="s_resetall" title="Remove the image and all selections, then paste or add a new one">${icon("undo", "s")}Reset all</button><button class="btn p" id="s_add">${icon("plus")}Add files</button>` : ""}</div></div>
-  ${!SEL.files.length ? `<div class="drop sel-empty" id="s_drop"><div class="ico">${icon("select", "l")}</div><div class="grow"><b>Drop files here</b><div class="small">Images or PDF · or paste with Ctrl+V</div></div>
+  ${!SEL.files.length ? `<div class="drop sel-empty" id="s_drop"><div class="ico">${icon("select", "l")}</div><div class="grow"><b>Drop files here</b><div class="small">Images or PDF · or paste with ${PT_KEY.v}</div></div>
     <div class="acts"><button class="btn p" id="s_browse">${icon("folder")}Choose files</button><button class="btn" id="s_cam">${icon("camera")}Camera</button></div></div>` : `
   <div class="sel-grid">
    <div class="sel-files card" id="s_files">${SEL.files.map((x, i) => `<button class="sel-file ${i === SEL.cur ? "cur" : ""}" data-i="${i}" title="${esc(x.name)}"><span class="th">${x.thumb ? `<img src="${x.thumb}" alt="">` : icon("image")}</span><span class="nm">${esc(x.name)}</span>${x.boxes.length ? `<span class="count">${x.boxes.length}</span>` : ""}<span class="rm" data-rm="${i}" title="Remove" aria-label="Remove">${icon("x", "s")}</span></button>`).join("")}</div>
    <div class="card sel-stage-card"><div class="panehead"><span class="ph-t">${esc(f.name)}</span><div class="grow"></div><span class="small mut" id="s_hint">${selHint(f)}</span>${zoomTools("s_zoom")}</div>
-     <div class="stage sel-stage zoomable" id="s_drop"><div class="sel-page" id="s_page"><div class="sel-wait" id="s_wait"><span class="spin"></span> Opening…</div></div></div></div>
+     <div class="stage sel-stage zoomable" id="s_drop"><div class="sel-page" id="s_page"><div class="sel-wait" id="s_wait" aria-busy="true" aria-label="Opening the file">${skel(["56%"], 24)}${skel(["100%", "92%", "96%", "72%", "88%", "100%", "64%"])}</div></div></div></div>
    <div class="sel-results" id="s_res"></div>
   </div>`}`;
   if ($("#s_resetall")) $("#s_resetall").onclick = () => { SEL.files = []; SEL.cur = -1; renderSelect(); toast("Reset · paste or add a new image"); };
@@ -1324,9 +1314,9 @@ function renderPdf() {
     <div class="drop pt-drop" id="pt_drop"><div class="ico">${icon("files", "l")}</div><div class="grow"><b>Drop PDF files here</b><div class="small">One or more PDFs · or paste with ${PT_KEY.v}</div></div>
       <div class="acts"><button class="btn p" id="pt_browse">${icon("folder")}Choose PDF files</button></div></div>
     <div class="pt-feats">
-     <div class="pt-feat"><span class="fi">${icon("layers")}</span><div><b>Merge</b><span>Add several PDFs and save them as one file</span></div></div>
-     <div class="pt-feat"><span class="fi">${icon("grid")}</span><div><b>Organize</b><span>Drag pages into order, rotate or delete them</span></div></div>
-     <div class="pt-feat"><span class="fi">${icon("scissors")}</span><div><b>Split &amp; extract</b><span>Cut into several PDFs or save the pages you pick</span></div></div>
+     <div class="pt-feat">${icon("layers")}<div><b>Merge</b><span>Add several PDFs and save them as one file</span></div></div>
+     <div class="pt-feat">${icon("grid")}<div><b>Organize</b><span>Drag pages into order, rotate or delete them</span></div></div>
+     <div class="pt-feat">${icon("scissors")}<div><b>Split and extract</b><span>Cut into several PDFs or save the pages you pick</span></div></div>
     </div>
     <p class="fine">${icon("shield", "s")}Files never leave this device. Nothing is saved here, so download what you need.</p>`;
     wireDrop($("#pt_drop"), ptAdd); $("#pt_browse").onclick = ptPick; clickToBrowse($("#pt_drop"), $("#pt_browse"));
@@ -1393,7 +1383,7 @@ function ptSync(animate) {
 }
 function ptFiles() {
   const multi = PT.pages.length > 0 && ptMulti(), count = new Map(); for (const p of PT.pages) count.set(p.s, (count.get(p.s) || 0) + 1);
-  $("#pt_files").innerHTML = PT.srcs.filter(s => count.has(s)).map(s => `<span class="chip pt-file">${multi ? `<i class="pt-dot c${s.color}"></i>` : icon("file", "s")}<button type="button" class="nm" data-pick="${s.id}" title="Select the pages of ${esc(s.name)}">${esc(s.name)}</button><span class="mut">${plural(count.get(s), "page")}</span><button type="button" class="x" data-rm="${s.id}" title="Remove this file" aria-label="Remove ${esc(s.name)}">${icon("x", "s")}</button></span>`).join("")
+  $("#pt_files").innerHTML = PT.srcs.filter(s => count.has(s)).map(s => `<span class="chip pt-file">${multi ? `<i class="pt-dot">${s.color + 1}</i>` : icon("file", "s")}<button type="button" class="nm" data-pick="${s.id}" title="Select the pages of ${esc(s.name)}">${esc(s.name)}</button><span class="mut">${plural(count.get(s), "page")}</span><button type="button" class="x" data-rm="${s.id}" title="Remove this file" aria-label="Remove ${esc(s.name)}">${icon("x", "s")}</button></span>`).join("")
     + (PT.opening ? `<span class="chip"><span class="spin"></span>Opening ${plural(PT.opening, "file")}…</span>` : "");
 }
 const ptBtn = (a, ic, label, tip, off, cls = "ghost") => `<button type="button" class="btn sm ${cls}" data-a="${a}" title="${esc(tip)}" ${off ? "disabled" : ""}>${icon(ic, "s")}<span class="lbl">${label}</span></button>`;
@@ -1451,7 +1441,7 @@ function ptGrid(grid, animate) {
     el.classList.toggle("picked", sel); pg.setAttribute("aria-pressed", sel ? "true" : "false"); pg.tabIndex = PT.focus === p.id ? 0 : -1;
     pg.setAttribute("aria-label", `Page ${k + 1} of ${n}${multi ? ` · ${p.s.name} page ${p.i + 1}` : p.i !== k ? ` · was page ${p.i + 1}` : ""}${p.rot ? ` · turned ${p.rot}°` : ""}`);
     el.querySelector(".num").textContent = k + 1;
-    const html = cuts ? `<span class="pt-part">Part ${part.get(p.id) + 1}</span>` : multi ? `<i class="pt-dot c${p.s.color}"></i><span class="nm">${esc(ptStem(p.s.name))}</span> · p.${p.i + 1}` : p.i !== k ? `p.${p.i + 1}` : "";
+    const html = cuts ? `<span class="pt-part">Part ${part.get(p.id) + 1}</span>` : multi ? `<i class="pt-dot">${p.s.color + 1}</i><span class="nm">${esc(ptStem(p.s.name))}</span> · p.${p.i + 1}` : p.i !== k ? `p.${p.i + 1}` : "";
     if (src._h !== html) { src.innerHTML = html; src._h = html; src.title = multi ? `${p.s.name} · page ${p.i + 1}` : ""; }
     const d = ((p.rot - el._r) % 360 + 540) % 360 - 180; el._r += d; el.style.setProperty("--r", el._r + "deg");  // turn the short way
     ptPaintThumb(el, p);
@@ -1550,7 +1540,7 @@ function ptPreview(id) {
     const p = PT.pages[k]; if (!p) { close(); return; } const my = ++tok, n = PT.pages.length; ang = p.rot;
     $("#pt_pv_t").textContent = `Page ${k + 1} of ${n}`; $("#pt_pv_s").textContent = p.s.name + (ptMulti() || p.i !== k ? ` · page ${p.i + 1}` : ""); $("#pt_pv_n").textContent = `${k + 1} / ${n}`;
     $('[data-a="prev"]', el).disabled = k === 0; $('[data-a="next"]', el).disabled = k >= n - 1;
-    cv = null; box.style.width = box.style.height = ""; box.innerHTML = `<span class="spin"></span>`;
+    cv = null; box.style.width = box.style.height = ""; box.innerHTML = `<span class="skel pt-pvsk" aria-label="Loading the page"></span>`;
     try { const page = await p.s.doc.getPage(p.i + 1), r = await T.pdf.render(page, Math.min(2600, Math.round(Math.max(innerWidth, innerHeight) * Math.min(2, window.devicePixelRatio || 1)))); page.cleanup();
       if (my !== tok || !el.isConnected) return; cv = r.canvas; cv.style.transition = "none"; box.innerHTML = ""; box.appendChild(cv); fit(); requestAnimationFrame(() => { if (cv) cv.style.transition = ""; }); }
     catch (e) { console.warn(e); if (my === tok) box.innerHTML = `<span class="small">This page can't be shown</span>`; }
@@ -1578,15 +1568,25 @@ function route(e) { closeMenus(); const [, r = "scan", arg = ""] = location.hash
   (ROUTES[r] || renderScan)(arg); window.scrollTo(0, 0);
   if (e && e.type === "hashchange" && !(document.activeElement && document.activeElement.closest && document.activeElement.closest(".page"))) view.focus({preventScroll: true});  // screen readers land on the new page
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { if (!window.thaLoadFailed) route(); });
 (async () => {
   $(".skip").onclick = e => { e.preventDefault(); view.focus(); };  // "#view" would be read as a route
+  // Home's phone menu: a full height panel; Esc, a link or a page change closes it
+  const burger = $("#lburger"), menu = $("#lmenu");
+  const setMenu = open => { $("#shell").classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "Close menu" : "Open menu"); document.body.style.overflow = open ? "hidden" : ""; view.inert = open; };
+  burger.onclick = () => setMenu(burger.getAttribute("aria-expanded") !== "true");
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  window.addEventListener("hashchange", () => setMenu(false));
+  matchMedia("(min-width:861px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && burger.getAttribute("aria-expanded") === "true") { setMenu(false); burger.focus(); } });
   applyTheme(); document.querySelectorAll(".themetog").forEach(b => b.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   setSideCollapsed(localStorage.getItem("thaocr.sideCollapsed") === "1");
   try { const m = sessionStorage.getItem("thaocr.resetMsg"); if (m) { sessionStorage.removeItem("thaocr.resetMsg"); setTimeout(() => toast(m), 600); } } catch { }
   $("#sidetog").onclick = () => setSideCollapsed(!$("#shell").classList.contains("collapsed"));
   document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "S" || e.key === "s")) { e.preventDefault(); setSideCollapsed(!$("#shell").classList.contains("collapsed")); } });
-  await store.init();
+  if (window.thaLoadFailed) return;   // index.html shows the "did not load" message
+  try { await store.init(); }
+  catch (e) { view.innerHTML = `<div class="empty" role="alert"><h2>ThaOCR did not load</h2><p>Check your connection, then try again.</p><button class="btn p" id="boot_retry">Reload the page</button></div>`; $("#boot_retry").onclick = () => location.reload(); throw e; }
   // warm up the models in the background on capable devices, once the notice has been read, and only on a page that reads
   // text: Home (#/home), Help and the PDF page tools never start a download by themselves
   const WARM = new Set(["scan", "select", "process", "review", "documents", "settings"]); let warm = false;

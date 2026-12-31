@@ -16,8 +16,11 @@ class H(SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         if "404" in (args[1] if len(args) > 1 else ""): super().log_message(fmt, *args)
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128   # the default of 5 resets connections when the page asks for all its files at once
+
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8020
     import os; os.chdir(Path(__file__).parent)
     print(f"ThaOCR web on http://localhost:{port}/")
-    ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()
+    Server(("0.0.0.0", port), H).serve_forever()

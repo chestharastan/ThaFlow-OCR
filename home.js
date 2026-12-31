@@ -1,17 +1,17 @@
-/* ThaOCR — Home (#/home): the welcome page. What the app does, why it is safe to use, what this device can run (filled in
-   live from ocr/device.js and the manifest), and a before -> after demo on a made-up sample page.
+/* ThaOCR — Home (#/home): the landing page. A real screenshot, what the app does, what this device can run (filled in
+   live from ocr/device.js and the manifest) and common questions. "Try a sample page" reads a made-up page for real.
    Opening it downloads nothing: the device check reads the manifest and the Cache API only. The models load when the
-   visitor scans or presses "Read this page for real" (the demo runs the normal job, so the first scan's download card shows).
+   visitor scans or presses "Try a sample page" (the demo runs the normal job, so the first scan's download card shows).
    Loaded before app.js; everything from app.js is used inside functions only. Every top-level name starts with home / HOME_. */
 "use strict";
 
 const HOME_ICONS = {
-  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
-  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
-  "wifi-off": '<path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-1.9-1.5M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/>',
-  stamp: '<path d="M9.5 3.5a2.5 2.5 0 0 1 5 0c0 1.8-1 3-1 5.5h-3c0-2.5-1-3.7-1-5.5Z"/><path d="M5 12h14a1 1 0 0 1 1 1v3H4v-3a1 1 0 0 1 1-1ZM5 20h14"/>',
-  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',
+  'home': '<path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/>',
+  'lock': '<path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/>',
+  'gift': '<path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/>',
+  'wifi-off': '<path d="M213.92,210.62a8,8,0,1,1-11.84,10.76l-52-57.15a60,60,0,0,0-57.41,7.24,8,8,0,1,1-9.42-12.93A75.43,75.43,0,0,1,128,144c1.28,0,2.55,0,3.82.1L104.9,114.49A108,108,0,0,0,61,135.31,8,8,0,0,1,49.73,134,8,8,0,0,1,51,122.77a124.27,124.27,0,0,1,41.71-21.66L69.37,75.4a155.43,155.43,0,0,0-40.29,24A8,8,0,0,1,18.92,87,171.87,171.87,0,0,1,58,62.86L42.08,45.38A8,8,0,1,1,53.92,34.62ZM128,192a12,12,0,1,0,12,12A12,12,0,0,0,128,192ZM237.08,87A172.3,172.3,0,0,0,106,49.4a8,8,0,1,0,2,15.87A158.33,158.33,0,0,1,128,64a156.25,156.25,0,0,1,98.92,35.37A8,8,0,0,0,237.08,87ZM195,135.31a8,8,0,0,0,11.24-1.3,8,8,0,0,0-1.3-11.24,124.25,124.25,0,0,0-51.73-24.2A8,8,0,1,0,150,114.24,108.12,108.12,0,0,1,195,135.31Z"/>',
+  'stamp': '<path d="M224,224a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,224Zm0-80v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V144a16,16,0,0,1,16-16h56.43L88.72,54.71A32,32,0,0,1,120,16h16a32,32,0,0,1,31.29,38.71L151.57,128H208A16,16,0,0,1,224,144ZM120.79,128h14.42l16.43-76.65A16,16,0,0,0,136,32H120a16,16,0,0,0-15.65,19.35ZM208,184V144H48v40H208Z"/>',
+  'table': '<path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/>',
 };
 
 /* The demo page: made up for the demo (a community library notice, no names). Drawn on a canvas with the bundled Khmer
@@ -36,117 +36,106 @@ function homeAccept() { if (!store.settings.noticeSeen) { store.settings.noticeS
 /** one device check at a time (the boot runs one too) */
 function homeDeviceReady() { if (DEVICE && RECO) return Promise.resolve(); return HOME_DC || (HOME_DC = deviceCheck().finally(() => { HOME_DC = null; })); }
 
+const HOME_FAQ = [
+  ["Are my files uploaded?", "No. The reading happens inside your browser, so photos and documents are never sent to us or to anyone else."],
+  ["Do I need an account or pay anything?", "No. There is no sign up, no payment and no subscription."],
+  ["Which languages does it read?", "Khmer and English, including both on one page, with Khmer numbers."],
+  ["Which files can I open?", "Photos, scans and PDFs. A PDF that already contains text is read exactly, without OCR."],
+  ["Does it work without internet?", "After the first download the reading models stay on your device. With ThaOCR already open you can scan with Wi‑Fi off. Opening the site itself still needs a connection."],
+  ["How big is the first download?", "It depends on your device. The models download once, then stay in this browser.", "h_lim_dl"],
+  ["Can it read handwriting or text under a stamp?", "Partly. Expect more mistakes there. Lines it is unsure about are highlighted so you can check them, and red stamps are not yet lifted off the text."],
+  ["What kind of photo works best?", "A flat page in good light that fills the picture. Blurry, dark or bent pages lose the small Khmer marks."],
+  ["Where are my documents saved?", "In this browser, on this device. Clearing browser data deletes them, so export what you want to keep."],
+];
+const HOME_TAGLINE = ["Your documents are read on your device.", "Nothing is uploaded. No account needed."];
+
 function renderHome() {
   Object.assign(ICONS, HOME_ICONS);
-  const tok = ++HOME_TOK, D = HOME_DEMO_TEXT;
-  const tile = (ic, t, p, eg) => `<div class="card tile"><div class="ti">${ic.length === 1 ? `<span class="h-glyph" lang="km">${ic}</span>` : icon(ic)}</div><b>${t}</b><p>${p}</p>${eg ? `<span class="h-eg">${eg}</span>` : ""}</div>`;
-  const trust = (ic, t, p) => `<div class="h-why"><span class="h-why-i">${ic.length === 1 ? `<span class="h-glyph" lang="km">${ic}</span>` : icon(ic)}</span><div><b>${t}</b><p>${p}</p></div></div>`;
-  const limit = (ic, t, p, id) => `<li><span class="h-lim-i">${icon(ic)}</span><div><b>${t}</b><p${id ? ` id="${id}"` : ""}>${p}</p></div></li>`;
-  const scanBtn = (cls = "p lg") => `<a class="btn ${cls}" href="#/scan" data-go>${icon("scan")}Scan a document</a>`;
-  const pdfBtn = (cls = "lg") => `<a class="btn ${cls}" href="#/pdf" data-go>${icon("files")}PDF tools</a>`;
-  const after = `
-    <div class="h-t">${esc(D.title)}</div>
-    <div class="h-s">${esc(D.sub)}</div>
-    <p class="h-p">${esc(D.para.replace(/\|/g, ""))}</p>
-    <table class="h-tb"><tbody>${D.rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>
-    <p class="h-lh"><b>${esc(D.listHead)}</b></p>
-    <ul class="h-ul">${D.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    <p class="h-en" lang="en">${esc(D.en)}</p>
-    <p class="h-end"><b>${esc(D.end)}</b></p>
-    <p class="h-foot">${esc(D.foot)}</p>`;
+  const tok = ++HOME_TOK;
+  const benefit = (t, p) => `<li><h3 class="title-1">${t}</h3><p>${p}</p></li>`;
+  const scanBtn = `<a class="btn p lg" href="#/scan" data-go>${icon("scan")}Scan a document</a>`;
+  const shot = theme => `<img class="h-shot-${theme}" src="assets/review-${theme}.jpg" width="2096" height="1536" alt="ThaOCR showing a Khmer notice: the photo on the left, the same page as editable text on the right">`;
 
   view.innerHTML = `<div class="home">
   <section class="h-hero" aria-labelledby="h_title">
-   <div class="h-deco" aria-hidden="true" lang="km"><span>ក</span><span>ខ</span><span>A</span><span>គ</span></div>
-   <span class="h-eyebrow">${icon("shield", "s")}Private · free · Khmer &amp; English</span>
-   <h1 id="h_title">Turn photos and scans into text you can edit</h1>
-   <p class="h-km" lang="km">បម្លែងរូបថត និងឯកសារស្កេន ទៅជាអក្សរដែលអាចកែបាន</p>
-   <p class="h-lead">Take a picture of a letter, a notice or a book page. ThaOCR reads the Khmer and English on it and gives you text you can correct, copy and save as Word or PDF. It all happens here, in your browser.</p>
-   <div class="h-cta">${scanBtn()}<button class="btn lg" type="button" id="h_to_demo">${icon("play")}See the demo</button>${pdfBtn("lg ghost")}</div>
-   <ul class="h-pills" aria-label="Why ThaOCR">
-    <li>${icon("shield", "s")}Files stay on your device</li><li>${icon("lock", "s")}No account</li><li>${icon("gift", "s")}Free</li><li>${icon("wifi-off", "s")}Reads without internet after setup</li></ul>
+   <h1 id="h_title" class="h-title">Turn photos and scans<br> into text you can edit</h1>
+   <p class="h-km" lang="km">បម្លែងរូបថត និងឯកសារស្កេន<br class="h-ph"> ទៅជាអក្សរដែលអាចកែបាន</p>
+   <p class="h-lead">ThaOCR reads Khmer and English from a photo, scan or PDF,<br> then gives you text to correct, copy and save.</p>
+   <div class="h-cta">${scanBtn}<button class="btn lg ghost" type="button" id="h_demo_run">Try a sample page</button></div>
+   <p class="h-proof">Free. No account. Your files never leave this device.</p>
+   <p class="h-proof" id="h_demo_note" aria-live="polite"></p>
   </section>
 
-  <section class="h-sec" id="h_demo" aria-labelledby="h_demo_t">
-   <div class="h-sechead"><h2 id="h_demo_t">See it in action</h2><p>A sample page, before and after. The page is made up for this demo.</p></div>
-   <div class="h-ba">
-    <figure class="h-pane"><figcaption><span class="badge">Before</span>A photo of a printed page</figcaption>
-     <div class="h-paper h-before" id="h_before"><span class="spin" aria-hidden="true"></span><span class="sr">Sample page: a library notice in Khmer with a table and a list</span></div></figure>
-    <div class="h-arrow" aria-hidden="true">${icon("arrow-right")}</div>
-    <figure class="h-pane"><figcaption><span class="badge ok">After</span><span id="h_after_cap">Text you can edit · click a word and type</span></figcaption>
-     <div class="h-paper h-after" id="h_after" contenteditable="true" spellcheck="false" lang="km" role="textbox" aria-multiline="true" aria-label="The text ThaOCR gives back. You can edit it.">${after}</div></figure>
-   </div>
-   <div class="h-demobar"><button class="btn p" type="button" id="h_demo_run">${icon("play")}Read this page for real</button><span class="small mut" id="h_demo_note">Runs on your device. You'll see each step, then the editable result.</span></div>
-  </section>
+  <figure class="h-shot">
+   <div class="h-winbar" aria-hidden="true"><span class="h-lights"><i></i><i></i><i></i></span>${icon("arrow-left")}${icon("arrow-right", "off")}${icon("refresh")}</div>
+   ${shot("light")}${shot("dark")}</figure>
 
   <section class="h-sec" aria-labelledby="h_can_t">
-   <div class="h-sechead"><h2 id="h_can_t">What it can do</h2><p>For letters, notices, forms, school papers, book pages, anything printed.</p></div>
-   <div class="tiles h-tiles">
-    ${tile("camera", "Photos and scans to text", "Take a photo or open a scan. Get the words back as text you can copy, search and change.", "A printed letter → a paragraph you paste into a message")}
-    ${tile("ក", "Khmer and English", "Reads Khmer with its subscripts and vowels, Khmer numbers, and English, even mixed on one page.", "ថ្ងៃទី ១៥ · Phnom Penh · ១២:០០")}
-    ${tile("table", "Keeps tables, headings and lists", "Titles stay titles, lists stay lists, and tables come back as real tables with rows and columns.", "A timetable photo → a table you can edit in Word")}
-    ${tile("download", "Save as Word, PDF or text", "Keep working on it in Word, share a PDF people can search and copy from, or take plain text.", "Notice.jpg → Notice.docx")}
-    ${tile("file", "PDFs too", "Scanned PDFs are read page by page. A PDF that already has text is read exactly, in a moment.", "A 10-page scan → one editable document")}
-    ${tile("files", "PDF page tools", "Merge PDFs, drag pages into order, rotate, split, or take out only the pages you need.", "Two PDFs → one, with page 3 turned the right way")}
-    ${tile("pencil", "Fix mistakes, keep the fixes", "Words it is unsure about are highlighted. Click to correct them; your corrections are saved.", "Yellow line → click → fixed")}
-    ${tile("select", "Copy just one part", "Draw a box over part of a page to read and copy only that bit.", "One phone number from a whole poster")}
-   </div>
+   <h2 id="h_can_t" class="h-h2">Khmer stays Khmer,<br> and tables stay tables</h2>
+   <ul class="h-benefits">
+    ${benefit("Text you can edit", "A photo of a printed letter becomes words you can correct, copy and search.")}
+    ${benefit("Made for Khmer", "Subscripts, vowels, Khmer numbers and English are read on the same page.")}
+    ${benefit("The layout comes with it", "Titles, lists and tables keep their shape, so you do not rebuild them by hand.")}
+    ${benefit("Word, PDF or plain text", "Keep working in Word, share a searchable PDF or paste the text into a message.")}
+    ${benefit("Private by design", "The page is read inside your browser, so sensitive papers stay with you.")}
+   </ul>
+   <p class="h-also">You can also <a class="lnk" href="#/pdf" data-go>merge, reorder and split PDF pages</a>, or copy just one boxed part of a page.</p>
+  </section>
+
+  <section class="h-tagwrap" aria-label="Privacy">
+   <p class="h-tag" id="h_tag">${HOME_TAGLINE.map(l => l.split(" ").map(w => `<span>${w}</span>`).join(" ")).join("<br> ")}</p>
   </section>
 
   <section class="h-sec" aria-labelledby="h_how_t">
-   <div class="h-sechead"><h2 id="h_how_t">How it works</h2></div>
+   <h2 id="h_how_t" class="h-h2">Three steps from paper to Word</h2>
    <ol class="h-steps">
-    <li><span class="n">1</span><div><b>Add a page</b><p>Choose a photo, a scan or a PDF, or use your camera.</p></div></li>
-    <li><span class="n">2</span><div><b>ThaOCR reads it</b><p>On your device. The first time, it downloads its reading models once.</p></div></li>
-    <li><span class="n">3</span><div><b>Check and save</b><p>Fix anything it got wrong, then save as Word, PDF or text.</p></div></li>
+    <li><span class="n" aria-hidden="true">1</span><h3 class="title-1">Add a page</h3><p>Choose a photo, a scan or a PDF, or use your camera.</p></li>
+    <li><span class="n" aria-hidden="true">2</span><h3 class="title-1">ThaOCR reads it</h3><p>On your device. The first time, it downloads its reading models once.</p></li>
+    <li><span class="n" aria-hidden="true">3</span><h3 class="title-1">Check and save</h3><p>Fix what it got wrong, then save as Word, PDF or text.</p></li>
    </ol>
   </section>
 
-  <section class="h-sec" aria-labelledby="h_why_t">
-   <div class="h-sechead"><h2 id="h_why_t">Why you can trust it</h2><p>Your documents are yours. ThaOCR is built so that they never have to leave your hands.</p></div>
-   <div class="h-whys">
-    ${trust("shield", "Your files never leave this device", "The reading happens inside your browser. Photos and documents are never uploaded, to us or to anyone else.")}
-    ${trust("lock", "No account, no sign-up", "Open the page and start. Nobody asks for your name, email or phone number.")}
-    ${trust("gift", "Free", "No payment and no subscription.")}
-    ${trust("wifi-off", "Reads without internet", "After the first download the reading models stay on your device. With ThaOCR open, you can scan with Wi-Fi off.")}
-    ${trust("ក", "Made for Khmer", "Trained on Khmer documents: subscript letters, vowels, Khmer numbers, and the usual Khmer fonts.")}
-   </div>
+  <section class="h-sec h-narrow" id="h_device" aria-labelledby="h_dev_t">
+   <h2 id="h_dev_t" class="h-h2">What your device will download</h2>
+   <div class="h-dev" id="h_dev" aria-busy="true">${skel(["48%"], 24)}${skel(["80%"])}${skel(["100%"], 64)}</div>
   </section>
 
-  <section class="h-sec" id="h_device" aria-labelledby="h_dev_t">
-   <div class="h-sechead"><h2 id="h_dev_t">What this device can do</h2><p>Checked just now, in this browser. Nothing is downloaded until you scan.</p></div>
-   <div class="card pad h-dev" id="h_dev"><div class="chips"><span class="chip"><span class="spin"></span>Checking this device…</span></div></div>
+  <section class="h-sec h-narrow" aria-labelledby="h_faq_t">
+   <h2 id="h_faq_t" class="h-h2">Before you scan your first page</h2>
+   <div class="h-faq">${HOME_FAQ.map(([q, a, id]) => `<details><summary><span>${q}</span>${icon("chevron-down", "s")}</summary><p${id ? ` id="${id}"` : ""}>${a}</p></details>`).join("")}</div>
   </section>
 
-  <section class="h-sec" aria-labelledby="h_lim_t">
-   <div class="h-sechead"><h2 id="h_lim_t">Good to know</h2><p>What ThaOCR does not do well yet, so there are no surprises.</p></div>
-   <ul class="card pad h-lims">
-    ${limit("pencil", "Handwriting and text under stamps are harder", "They are read, but with more mistakes. Lines it is unsure about are highlighted for you to check.")}
-    ${limit("camera", "Very poor photos give poor text", "Blurry, dark, bent or tiny pictures lose the small Khmer marks. A flat page in good light, filling the photo, works best.")}
-    ${limit("stamp", "Red stamps are not lifted off the text yet", "Text covered by a red stamp may come out wrong. The stamp itself is kept as a picture.")}
-    ${limit("download", "The first scan needs a download", "The reading models download once, then stay in this browser. Opening ThaOCR itself still needs a connection: it is a website.", "h_lim_dl")}
-    ${limit("folder", "Saved in this browser only", "There is no cloud copy. Clearing your browser data deletes your documents, so export what you want to keep.")}
-   </ul>
-  </section>
-
-  <section class="h-end-cta">
-   <h2>Ready to try it on your own page?</h2>
-   <p>Start with a photo from your phone or any PDF.</p>
-   <div class="h-cta">${scanBtn()}${pdfBtn()}</div>
+  <section class="h-end-cta" aria-labelledby="h_end_t">
+   <h2 id="h_end_t" class="h-h2">Try it on a page from your desk</h2>
+   <p>Start with a photo from your phone or any PDF. It costs nothing.</p>
+   <div class="h-cta">${scanBtn}</div>
   </section>
  </div>`;
 
-  document.querySelectorAll("#view [data-go], #lhead [data-go]").forEach(a => a.addEventListener("click", homeAccept));   // before the page changes: Scan then warms up the models (the same listener is added once)
+  document.querySelectorAll("#view [data-go], #lhead [data-go], #lmenu [data-go], .lfoot [data-go]").forEach(a => a.addEventListener("click", homeAccept));   // before the page changes: Scan then warms up the models (the same listener is added once)
   // leaving Home any other way (sidebar, back) also counts: Home says everything the welcome notice says
   if (!store.settings.noticeSeen && !renderHome.leave) { renderHome.leave = () => { if ((location.hash.split("/")[1] || "") !== "home") { homeAccept(); window.removeEventListener("hashchange", renderHome.leave); renderHome.leave = null; } };
     window.addEventListener("hashchange", renderHome.leave); }
-  $("#h_to_demo").onclick = () => $("#h_demo").scrollIntoView({behavior: homeReduced() ? "auto" : "smooth", block: "start"});
   $("#h_demo_run").onclick = homeRunDemo;
-  const ed = $("#h_after"); ed.addEventListener("input", () => { const c = $("#h_after_cap"); if (c) c.textContent = "Edited · in ThaOCR your changes are saved"; }, {once: true});
-  homeDemoImage().then(img => { if (tok !== HOME_TOK) return; const b = $("#h_before"); if (!b) return;
-    b.innerHTML = `<img src="${img.url}" alt="Sample page: a library notice in Khmer with a title, a paragraph, a table of opening hours and a list" width="${img.w}" height="${img.h}">${homeReduced() ? "" : `<div class="scanline soft"></div>`}`; })
-    .catch(e => { console.warn("demo page", e); const b = $("#h_before"); if (b) b.innerHTML = `<span class="small mut">The sample page could not be drawn in this browser.</span>`; });
+  homeTagline();
   homeFillDevice(tok);
+}
+
+/** the tagline fills in word by word, in reading order, as it crosses the lower part of the screen */
+function homeTagline() {
+  if (homeTagline.off) homeTagline.off();
+  const el = $("#h_tag"), words = [...el.querySelectorAll("span")];
+  if (homeReduced()) { words.forEach(w => w.classList.add("on")); return; }
+  let raf = 0, done = 0;
+  const paint = () => { raf = 0; if (!el.isConnected) return off();
+    const p = (window.innerHeight * 0.85 - el.getBoundingClientRect().top) / (window.innerHeight * 0.4);
+    const n = Math.max(done, Math.min(words.length, Math.round(p * words.length)));
+    while (done < n) words[done++].classList.add("on");
+    if (done === words.length) off(); };
+  const on = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const off = () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  homeTagline.off = off;
+  window.addEventListener("scroll", on, {passive: true}); window.addEventListener("resize", on); on();
 }
 
 /* ---------------------------------------------------------------- the demo page (canvas -> JPEG) */
@@ -245,8 +234,8 @@ async function homeFillDevice(tok) {
   try { await homeDeviceReady(); await T.loadManifestSafe(); } catch (e) { console.warn(e); }
   if (!live()) return;
   const box = $("#h_dev");
-  if (!DEVICE || !RECO || !T.manifest) { box.innerHTML = `<p class="mut" style="margin:0 0 12px">ThaOCR could not check this device just now (no connection?). Scanning still works: the models are picked when you start.</p><button class="btn sm" type="button" id="h_dev_retry">${icon("refresh", "s")}Try again</button>`;
-    $("#h_dev_retry").onclick = () => { box.innerHTML = `<div class="chips"><span class="chip"><span class="spin"></span>Checking this device…</span></div>`; homeFillDevice(HOME_TOK); }; return; }
+  if (!DEVICE || !RECO || !T.manifest) { box.innerHTML = `<p class="mut" style="margin:0 0 12px">ThaOCR could not check this device just now (no connection?). Scanning still works: the models are picked when you start.</p><button class="btn sm" type="button" id="h_dev_retry">${icon("refresh", "s")}Try again</button>`; box.removeAttribute("aria-busy");
+    $("#h_dev_retry").onclick = () => { box.innerHTML = skel(["48%", "80%"], 24); homeFillDevice(HOME_TOK); }; return; }
   const info = DEVICE, rec = T.recommend(info), picked = store.settings.tier || rec.tier, choice = chosenModels();
   const be = T.plannedBackend(store.settings.backend || "auto", info), gpu = be === "webgpu";
   const rt = T.RUNTIME_BYTES[be];
@@ -261,12 +250,11 @@ async function homeFillDevice(tok) {
   const rtNeed = !loaded && !!plan && !plan.files[0].cached;   // the reading engine comes with the first scan; then the browser keeps it
   const need = loaded || !plan ? 0 : plan.bytes;
   const b = T.benchmarkStored(), est = b ? T.estimate(b, 40) : null;
-  const free = info.storage && info.storage.quota ? Math.max(0, info.storage.quota - info.storage.usage) : 0;
   const recM = T.spec(choice.rec), altNeeded = !(recM && recM.handwriting);
   const altId = (() => { const hw = T.manifest.models.filter(m => m.stage === "rec" && /hw/.test(m.id)); return (hw.find(m => /int8/.test(m.id)) || hw[0] || {}).id || null; })();
   const rank = {low: 0, mid: 1, high: 2}, tooBig = info.mobile || rec.tier === "low";
 
-  const fact = (ic, label, val, sub) => `<div class="h-fact"><span class="h-fact-i">${icon(ic, "s")}</span><div><span class="small mut">${label}</span><b>${val}</b>${sub ? `<span class="small mut">${sub}</span>` : ""}</div></div>`;
+  const fact = (label, val, sub) => `<div class="h-fact"><dt>${label}</dt><dd><b>${val}</b>${sub ? `<span>${sub}</span>` : ""}</dd></div>`;
   const computeSub = gpu ? "The fastest way to read." : info.mobile ? "The steadiest choice on a phone." : info.webgpu ? "Picked in Settings." : "This browser can't use the graphics chip.";
   const dlVal = loaded ? "Nothing: ready" : need ? `${T.fmtBytes(need)}, once` : "Nothing: all here";
   const dlSub = loaded ? "The models are loaded." : `${have} of ${mfiles.length} models already on this device${rtNeed ? ` · includes the ${T.fmtBytes(rt)} reading engine` : ""}`;
@@ -307,43 +295,41 @@ async function homeFillDevice(tok) {
   const tech = [
     ["Processor threads", String(info.threads)], ["Memory", info.memoryGB ? `${info.memoryGB} GB (as the browser reports it)` : "Not reported"],
     ["WebGPU (graphics chip)", info.webgpu ? "Yes" + (info.gpuName ? ` · ${esc(info.gpuName)}` : "") : "No"], ["WebAssembly SIMD", yes(info.simd)],
-    ["Multi-threading", info.threadsOK ? "On" : "Off (this host does not send the isolation headers)"], ["Phone or tablet", yes(info.mobile)],
+    ["Several threads at once", info.threadsOK ? "On" : "Off (this host does not send the isolation headers)"], ["Phone or tablet", yes(info.mobile)],
     ["Connection", info.downlinkMbps ? `about ${info.downlinkMbps} Mb/s${info.saveData ? " · Data Saver on" : ""}` : info.saveData ? "Data Saver on" : "Not reported"],
     ["Browser storage", info.storage && info.storage.quota ? `${fmtSize(info.storage.usage)} used of ${fmtSize(info.storage.quota)}` : "Not reported"],
     ["Reading engine", `ONNX Runtime Web on ${gpu ? "WebGPU" : "WebAssembly"} · ${T.fmtBytes(rt)}`],
-    ["Line finder page size", `${(RECO.scale || {}).longMin}–${(RECO.scale || {}).longMax} px (long side)`],
+    ["Line finder page size", `${(RECO.scale || {}).longMin} to ${(RECO.scale || {}).longMax} px (long side)`],
     ["Why this set", esc(rec.reasons.join(" · "))],
   ];
 
+  box.removeAttribute("aria-busy");
   box.innerHTML = `
-   <div class="h-dev-top"><span class="h-dev-ic">${icon(TIER_ICON[picked], "l")}</span>
-    <div class="grow"><span class="small mut">${picked === rec.tier ? "Recommended for this device" : `You picked this in Settings · recommended: ${TIER_LABEL[rec.tier]}`}</span>
-     <h3>${TIER_LABEL[picked]}</h3><p>${homeWhy(info, rec.tier)}</p></div></div>
-   <div class="h-facts">
-    ${fact("cpu", "Reads on", gpu ? "Graphics chip (GPU)" : "Processor (CPU)", computeSub)}
-    ${fact("download", "Still to download", dlVal, dlSub)}
-    ${fact("clock", "Speed", speedVal, speedSub)}
-    ${fact("folder", "Room for documents", free ? `${fmtSize(free)} free` : "Not reported", "In this browser, on this device.")}
-   </div>
-   <h3 class="h-sub">Model sets</h3>
-   <p class="small mut h-subp">ThaOCR picks one for you. Bigger sets read a little better and download more. Tap one to switch; it loads at the next scan.</p>
-   <div class="tiers h-sets" id="h_sets">${["low", "mid", "high"].map(t => `<button type="button" class="tier ${picked === t ? "on" : ""}" data-t="${t}" aria-pressed="${picked === t}"><b>${TIER_LABEL[t]}</b><span>${TIER_SUB[t]}</span><span class="h-setsz">${T.fmtBytes(setBytes(t) + rt)} download</span>${setBadge(t)}</button>`).join("")}</div>
-   <h3 class="h-sub">The models, step by step</h3>
-   <p class="small mut h-subp">Small programs that read the page in turn. They download from Hugging Face once, then stay in this browser.</p>
-   <div class="h-models">${rows}</div>
-   <details class="h-details"><summary>${icon("chevron-down", "s")}<span>Details for the curious</span></summary>
+   <h3 class="title-1">${TIER_LABEL[picked]}</h3>
+   <p>${homeWhy(info, rec.tier)}${picked === rec.tier ? "" : ` You picked this set in Settings. Recommended: ${TIER_LABEL[rec.tier]}.`}</p>
+   <dl class="h-facts">
+    ${fact("Still to download", dlVal, dlSub)}
+    ${fact("Reads on", gpu ? "Graphics chip" : "Processor", computeSub)}
+    ${fact("Speed", speedVal, speedSub)}
+   </dl>
+   <details class="h-details"><summary><span>Change the model set or see the technical facts</span>${icon("chevron-down", "s")}</summary>
+    <p class="h-subp">Bigger sets read a little better and download more. A new set loads at the next scan.</p>
+    <div class="tiers h-sets" id="h_sets">${["low", "mid", "high"].map(t => `<button type="button" class="tier ${picked === t ? "on" : ""}" data-t="${t}" aria-pressed="${picked === t}"><b>${TIER_LABEL[t]}</b><span>${TIER_SUB[t]}</span><span class="h-setsz">${T.fmtBytes(setBytes(t) + rt)} download</span>${setBadge(t)}</button>`).join("")}</div>
+    <h3 class="h-sub">The models, step by step</h3>
+    <div class="h-models">${rows}</div>
+    <h3 class="h-sub">This device</h3>
     <div class="h-tech">${tech.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
     <h3 class="h-sub">Every model ThaOCR has</h3>
-    <div class="h-mtable-wrap"><table class="h-mtable"><thead><tr><th>Model</th><th>Size</th><th>On this device</th></tr></thead><tbody>${groupsHtml}
+    <div class="h-mtable-wrap"><table class="h-mtable"><thead><tr><th>Model</th><th class="num">Size</th><th>On this device</th></tr></thead><tbody>${groupsHtml}
      <tr class="h-mgroup"><th colspan="3">Optional layout from PaddleOCR-VL (Apache-2.0)</th></tr>${docEngines.map(m => `<tr><td><b>${esc(homeModelName(m.id))}</b><span class="small mut">${esc(m.label || m.id)}<br><code>${esc(m.id)}</code></span></td><td class="num">${T.fmtBytes(homeSize(m.id))}</td><td>${mStatus(m)}${cached[m.id] ? `<span class="small h-ok">${icon("check", "s")}Downloaded</span>` : ""}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small mut" style="margin:12px 0 0">Change any of them in <a class="lnk" href="#/settings">Settings</a>. The model files are free on <a class="lnk" href="${esc(modelsPage())}" target="_blank" rel="noopener">Hugging Face</a>.</p>
+    <p class="small mut">Change any of them in <a class="lnk" href="#/settings">Settings</a>. The model files are free on <a class="lnk" href="${esc(modelsPage())}" target="_blank" rel="noopener">Hugging Face</a>.</p>
    </details>`;
   box.querySelectorAll("#h_sets .tier").forEach(t => t.onclick = () => { if (ocrBusy()) { busyToast(); return; } if (t.dataset.t === picked) return;
     setTier(t.dataset.t); toast(TIER_LABEL[t.dataset.t] + " · loads on the next scan"); homeFillDevice(HOME_TOK); });
 
-  // the demo button and the limits mention this device's download
+  // the sample button and the FAQ mention this device's download
   const note = $("#h_demo_note");
-  if (note) note.textContent = loaded ? "The models are loaded: it starts right away." : need ? `Runs on your device. The first time, it downloads about ${T.fmtBytes(need)}, once.` : "The models are on this device: it starts right away.";
+  if (note && !loaded && need) note.textContent = `The first scan downloads about ${T.fmtBytes(need)}, once.`;
   const lim = $("#h_lim_dl");
-  if (lim && need) lim.textContent = `About ${T.fmtBytes(need)} for this device, once; then the models stay in this browser. Opening ThaOCR itself still needs a connection: it is a website.`;
+  if (lim && need) lim.textContent = `About ${T.fmtBytes(need)} for this device. The models download once, then stay in this browser.`;
 }

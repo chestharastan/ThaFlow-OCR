@@ -6,8 +6,8 @@ server-side storage; the app says so before first use.
 
 ```
 index.html / app.js / app.css   the UI (light + dark theme: follows the system, switch in the sidebar or Settings)
-home.js / home.css              Home (#/home): the welcome page - what the app does, why it is safe, what this device can
-                                run (live from ocr/device.js + the manifest), a before -> after demo on a made-up page
+home.js / home.css              Home (#/home): the landing page - what the app does, a screenshot, what this device will
+                                download (live from ocr/device.js + the manifest), questions and a sample page to try
 docview.js                      the Document view: the page as an editable document (window.DocView)
 export.js                       Word (.docx) and PDF export from one document model (window.ThaExport)
 pdftools.js                     PDF page core: merge / reorder / rotate / split / extract PDF pages (window.ThaPdfTools)
@@ -31,27 +31,22 @@ test.html                       engine test page: ?img=<your image>&backend=wasm
 
 Run locally: `python3 serve.py 8020` then open http://localhost:8020/ .
 
-Home (`#/home`, first item in the sidebar, also the ThaOCR logo; on a phone the logo, since the bottom bar keeps five
-tabs): the page a first-time visitor sees. It is laid out as a website page, not an app page: no sidebar (and no tab bar on a
-phone), a header with the logo, PDF tools / Documents / Help (desktop), the theme button and "Open the app" (Scan). Scan and
-every other page keep the sidebar. A visit without a hash opens Home until the visitor has moved on from it (a button,
-the header) or has a document; after that it opens Scan as before. The welcome notice is not shown over Home (Home says the
-same). In plain words for non-technical people: what ThaOCR can do (photos, scans and PDFs to Khmer / English text,
-tables / headings / lists kept, Word / PDF / text export, the PDF page tools, saved corrections, Select), why it can be
-trusted (nothing uploaded, no account, free, reads without internet once the models are in, made for Khmer), what this
-device can run, and the limits (handwriting and stamps, poor photos, no red-stamp lifting yet, the first download, storage
-in this browser only). "What this device can do" is filled in from `ThaOCR.deviceInfo()` / `recommend()` /
-`downloadPlan()` / `benchmarkStored()` / `estimate()` and `plannedBackend()`: the recommended model set and why, GPU or
-CPU, what is still to download and what is already here, the speed (or "measured after your first scan"), the three
-model sets with their download size (tap one to switch), one row per stage with the model this device uses, its size
-and status (on this device / downloads at first scan / only when needed / not needed here / too heavy for this device),
-and behind "Details for the curious" the device's technical facts and every model in the manifest. The demo page is
-drawn on a canvas with the bundled fonts (Khmer OS Muol Light, Khmer OS Battambang): a community library notice with a
-paragraph, a table and a list, no names. Next to it, the result as editable text. "Read this page for real" sends that
-picture through the normal scan (download card the first time, then the review page; it is saved in Documents like any
-scan). Opening Home never downloads a model: the device check reads `models.json` and the Cache API only, and the
-background warm-up of the models (computers, not phones) starts on the pages that read text (Scan, Select, Documents,
-Review, Settings), not on Home, Help or PDF.
+Home (`#/home`, first item in the sidebar, also the ThaOCR logo): the landing page for first-time visitors. It has no
+sidebar (and no tab bar on a phone); a floating header holds the logo, PDF tools / Documents / Help, the theme button and
+"Scan a document" (on a phone the links are in a full-height menu). A visit without a hash opens Home until the visitor
+has moved on from it or has a document; after that it opens Scan. The welcome notice is not shown over Home. In order:
+headline with "Scan a document" and "Try a sample page", a real screenshot of the review page (light and dark, in
+`assets/`, taken from the made-up sample page), five benefits, a two-line statement that lights up word by word on
+scroll, three steps, what this device will download (filled from `ThaOCR.deviceInfo()` / `recommend()` /
+`downloadPlan()`, with the model sets and technical facts folded under "Change the model set or see the technical
+facts"), questions, and the same button again. "Try a sample page" draws a made-up community library notice on a canvas
+and sends it through the normal scan (it is saved in Documents like any scan). Opening Home never downloads a model: the
+background warm-up of the models starts only on the pages that read text (Scan, Select, Documents, Review, Settings).
+
+Design: Geist (`fonts/Geist-Latin.woff2`, OFL) for the interface, Khmer in the system or Noto Sans Khmer font; icons
+are Phosphor (MIT) paths inlined in `app.js`, `home.js` and `index.html`; colours, type, spacing and radius tokens are
+at the top of `app.css`. `404.html` is served by the host for unknown addresses (`serve.py` does not use it). After a
+visible change to the review page, retake `assets/review-light.jpg` and `assets/review-dark.jpg`.
 
 Runtime: `ThaOCR.config.ortBase` is the jsDelivr URL of onnxruntime-web 1.31.1 (it sends CORS and CORP headers, so it
 works under the isolation headers, threads included); the docx library loads from jsDelivr too. For offline work copy
@@ -98,7 +93,7 @@ ruling lines or line alignment and exported as real Word tables; a narrow column
 label/value table, so labels stay beside their values; in a bordered table a faint rule the scan lost is recovered
 from the baseline rows that start a record. Line order inside a block is geometric.
 
-Document view (review page, right pane; docview.js), the Word / PDF export, and the Text view / Copy / .txt
+Document view (review page, right pane, one click from Overlay, which it opens on; docview.js), the Word / PDF export, and the Text view / Copy / .txt
 (`ThaOCR.pipeline.composeBlocks`: paragraphs apart by a blank line, list items with their marker, table rows with
 tab-separated cells, a dot-leader line as one line) read the page through one reading layout,
 `ThaOCR.pipeline.compose(page)`, built from `page.document` and the current line texts, so saved documents benefit

@@ -12,6 +12,8 @@ samples/
 *.jpeg
 *.heic
 !logo*.png
+# Home page screenshots of the made-up sample page (no real documents)
+!assets/review-*.jpg
 # onnxruntime-web / docx come from jsDelivr; a local copy for offline work lives here
 vendor/
 _test/
